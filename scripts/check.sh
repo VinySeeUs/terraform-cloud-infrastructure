@@ -4,12 +4,13 @@
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
 cd "$(dirname "$0")/.."
+src=$(pwd -W 2>/dev/null || pwd) # on Windows, the real path, which Docker understands
 image=hashicorp/terraform:1.17.3
 work=terraform-check-$$ cache=terraform-check-cache
 trap 'docker volume rm $work >/dev/null' EXIT
 docker volume create $work >/dev/null; docker volume create $cache >/dev/null
 
-docker run --rm -v "$PWD:/src:ro" -v $work:/work -v $cache:/cache -e TF_PLUGIN_CACHE_DIR=/cache -e TF_CLI_ARGS_validate=-no-color -e TF_CLI_ARGS_test=-no-color --entrypoint sh $image -ec '
+docker run --rm -v "$src:/src:ro" -v $work:/work -v $cache:/cache -e TF_PLUGIN_CACHE_DIR=/cache -e TF_CLI_ARGS_validate=-no-color -e TF_CLI_ARGS_test=-no-color --entrypoint sh $image -ec '
   cd /src && tar -c --exclude=.git --exclude=.terraform --exclude="*.tfvars" --exclude="*.tfstate*" . | tar -x -C /work; cd /work
   echo "== format"; terraform fmt -check -recursive && echo ok
   for dir in bootstrap environments/dev environments/prod modules/*; do
