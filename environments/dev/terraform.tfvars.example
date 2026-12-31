@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars, which stays outside Git
+project_id    = "your-project-id"
+admin_members = ["user:you@example.com"]

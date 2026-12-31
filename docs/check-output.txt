@@ -1,0 +1,116 @@
+== format
+ok
+== bootstrap
+Success! The configuration is valid.
+
+== environments/dev
+Success! The configuration is valid.
+
+== environments/prod
+Success! The configuration is valid.
+
+== modules/compute
+Success! The configuration is valid.
+
+tests/compute.tftest.hcl... in progress
+  run "private_by_default"... pass
+  run "public_when_asked"... pass
+  run "refuses_a_zone_of_another_region"... pass
+tests/compute.tftest.hcl... tearing down
+tests/compute.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+== modules/iam
+Success! The configuration is valid.
+
+tests/iam.tftest.hcl... in progress
+  run "vm_only_writes_logs"... pass
+  run "refuses_wide_roles"... pass
+tests/iam.tftest.hcl... tearing down
+tests/iam.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+== modules/monitoring
+Success! The configuration is valid.
+
+tests/monitoring.tftest.hcl... in progress
+  run "watches_only_this_environment"... pass
+  run "refuses_80_instead_of_0_8"... pass
+tests/monitoring.tftest.hcl... tearing down
+tests/monitoring.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+== modules/networking
+Success! The configuration is valid.
+
+tests/networking.tftest.hcl... in progress
+  run "closed_by_default"... pass
+  run "opens_only_what_was_asked"... pass
+  run "refuses_a_bad_range"... pass
+tests/networking.tftest.hcl... tearing down
+tests/networking.tftest.hcl... pass
+
+Success! 3 passed, 0 failed.
+== modules/storage
+Success! The configuration is valid.
+
+tests/storage.tftest.hcl... in progress
+  run "private_and_recoverable"... pass
+  run "refuses_everyone"... pass
+tests/storage.tftest.hcl... tearing down
+tests/storage.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+== plan of bootstrap, with no network
+  # google_project_service.apis["compute.googleapis.com"] will be created
+  # google_project_service.apis["iam.googleapis.com"] will be created
+  # google_project_service.apis["iap.googleapis.com"] will be created
+  # google_project_service.apis["logging.googleapis.com"] will be created
+  # google_project_service.apis["monitoring.googleapis.com"] will be created
+  # google_project_service.apis["storage.googleapis.com"] will be created
+  # google_storage_bucket.state will be created
+Plan: 7 to add, 0 to change, 0 to destroy.
+== plan of environments/dev, with no network
+  # module.app.google_compute_instance.vm will be created
+  # module.app.google_compute_instance_iam_member.admins["user:you@example.com"] will be created
+  # module.app.google_iap_tunnel_instance_iam_member.admins["user:you@example.com"] will be created
+  # module.files.google_storage_bucket.main will be created
+  # module.files.google_storage_bucket_iam_member.readers["vms"] will be created
+  # module.iam.google_project_iam_member.vm["roles/logging.logWriter"] will be created
+  # module.iam.google_service_account.vm will be created
+  # module.iam.google_service_account_iam_member.admins["user:you@example.com"] will be created
+  # module.networking.google_compute_firewall.ssh_iap will be created
+  # module.networking.google_compute_firewall.web_to_app will be created
+  # module.networking.google_compute_network.main will be created
+  # module.networking.google_compute_subnetwork.private will be created
+  # module.networking.google_compute_subnetwork.public will be created
+Plan: 13 to add, 0 to change, 0 to destroy.
+== plan of environments/prod, with no network
+  # module.app.google_compute_disk_resource_policy_attachment.daily[0] will be created
+  # module.app.google_compute_instance.vm will be created
+  # module.app.google_compute_instance_iam_member.admins["user:you@example.com"] will be created
+  # module.app.google_compute_resource_policy.daily[0] will be created
+  # module.app.google_iap_tunnel_instance_iam_member.admins["user:you@example.com"] will be created
+  # module.files.google_storage_bucket.main will be created
+  # module.files.google_storage_bucket_iam_member.readers["vms"] will be created
+  # module.iam.google_project_iam_member.vm["roles/logging.logWriter"] will be created
+  # module.iam.google_service_account.vm will be created
+  # module.iam.google_service_account_iam_member.admins["user:you@example.com"] will be created
+  # module.monitoring[0].google_monitoring_alert_policy.cpu will be created
+  # module.monitoring[0].google_monitoring_notification_channel.email will be created
+  # module.networking.google_compute_firewall.ssh_iap will be created
+  # module.networking.google_compute_firewall.web[0] will be created
+  # module.networking.google_compute_firewall.web_to_app will be created
+  # module.networking.google_compute_network.main will be created
+  # module.networking.google_compute_router.nat[0] will be created
+  # module.networking.google_compute_router_nat.nat[0] will be created
+  # module.networking.google_compute_subnetwork.private will be created
+  # module.networking.google_compute_subnetwork.public will be created
+  # module.web.google_compute_address.public[0] will be created
+  # module.web.google_compute_disk_resource_policy_attachment.daily[0] will be created
+  # module.web.google_compute_instance.vm will be created
+  # module.web.google_compute_instance_iam_member.admins["user:you@example.com"] will be created
+  # module.web.google_compute_resource_policy.daily[0] will be created
+  # module.web.google_iap_tunnel_instance_iam_member.admins["user:you@example.com"] will be created
+Plan: 26 to add, 0 to change, 0 to destroy.
+ALL PASSED: nothing was created

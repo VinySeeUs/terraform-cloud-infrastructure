@@ -1,0 +1,14 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash*.log
+# Real values stay on your computer; only the examples are versioned
+*.tfvars
+*.tfvars.json
+*.tfbackend
+*_override.tf
+# Google credentials
+*credentials*.json
+*service-account*.json
+.env
